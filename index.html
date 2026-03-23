@@ -1,0 +1,424 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+
+  .header {
+    padding: 28px 0 20px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    margin-bottom: 24px;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .subtitle { font-size: 14px; color: var(--color-text-secondary); margin-top: 4px; }
+  .meta-pill {
+    font-size: 12px; font-weight: 500; padding: 4px 12px;
+    background: var(--color-background-success); color: var(--color-text-success);
+    border-radius: 20px;
+  }
+
+  .score-hero {
+    display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+    margin-bottom: 24px; align-items: center;
+  }
+  .score-circle {
+    width: 160px; height: 160px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    position: relative;
+  }
+  .score-num { font-size: 48px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+  .score-den { font-size: 16px; color: var(--color-text-tertiary); }
+  .score-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .dist-bars { flex: 1; }
+  .dist-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .dist-score { width: 20px; text-align: right; color: var(--color-text-secondary); font-weight: 500; }
+  .dist-track { flex: 1; height: 10px; background: var(--color-background-secondary); border-radius: 5px; overflow: hidden; }
+  .dist-fill { height: 100%; border-radius: 5px; transition: width 0.8s ease; }
+  .dist-count { width: 20px; color: var(--color-text-tertiary); font-size: 12px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 500; color: var(--color-text-secondary);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding-bottom: 8px; margin-bottom: 16px;
+  }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .metric-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 14px 16px;
+  }
+  .metric-card .mc-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .metric-card .mc-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-card .mc-sub { font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; }
+
+  .section { margin-bottom: 28px; }
+
+  .priority-list { display: flex; flex-direction: column; gap: 8px; }
+  .priority-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+  }
+  .priority-rank {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  .rank-1 { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .rank-2 { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .rank-3 { background: var(--color-background-info); color: var(--color-text-info); }
+  .rank-4 { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+  .rank-5 { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+
+  .pi-content { flex: 1; }
+  .pi-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .pi-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .pi-bar-wrap { width: 80px; flex-shrink: 0; }
+  .pi-bar-track { height: 6px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; }
+  .pi-bar-fill { height: 100%; border-radius: 3px; }
+  .pi-pct { font-size: 11px; color: var(--color-text-tertiary); text-align: right; margin-top: 2px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+  .card-panel {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+  }
+  .card-panel-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 12px; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag-green { background: var(--color-background-success); color: var(--color-text-success); }
+  .tag-amber { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .tag-red { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .tag-blue { background: var(--color-background-info); color: var(--color-text-info); }
+  .tag-gray { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+
+  .quote-list { display: flex; flex-direction: column; gap: 10px; }
+  .quote-item {
+    padding: 10px 12px;
+    border-left: 2px solid var(--color-border-tertiary);
+    font-size: 13px; color: var(--color-text-secondary);
+    font-style: italic; line-height: 1.5;
+    background: var(--color-background-secondary);
+    border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  }
+
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .action-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 16px;
+  }
+  .action-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .action-badge {
+    font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .badge-urgent { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .badge-high { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .badge-med { background: var(--color-background-info); color: var(--color-text-info); }
+  .action-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+
+  .action-items { display: flex; flex-direction: column; gap: 6px; }
+  .action-item { display: flex; gap: 8px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+  .action-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-border-secondary); margin-top: 5px; flex-shrink: 0; }
+
+  .nps-segment { display: flex; gap: 0; margin-bottom: 6px; border-radius: var(--border-radius-md); overflow: hidden; }
+  .nps-seg { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0; font-size: 12px; }
+  .nps-seg-label { font-weight: 500; }
+  .nps-seg-count { font-size: 11px; opacity: 0.75; }
+
+  .visibility-bar { display: flex; flex-direction: column; gap: 6px; }
+  .vis-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .vis-label { width: 120px; color: var(--color-text-secondary); flex-shrink: 0; }
+  .vis-track { flex: 1; height: 8px; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+  .vis-fill { height: 100%; border-radius: 4px; }
+  .vis-pct { width: 32px; text-align: right; color: var(--color-text-tertiary); font-size: 11px; }
+
+  .footer {
+    padding-top: 16px; margin-top: 8px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    font-size: 11px; color: var(--color-text-tertiary);
+    display: flex; justify-content: space-between;
+  }
+</style>
+
+<div style="padding: 0 2px;">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand">AMG Hospitality Group · Recursos Humanos</div>
+        <div class="title">Diagnóstico RH 2026</div>
+        <div class="subtitle">Resultados de la encuesta interna de satisfacción y áreas de mejora</div>
+      </div>
+      <div class="meta-pill">23 respuestas · Marzo 2026</div>
+    </div>
+  </div>
+
+  <!-- Score Hero -->
+  <div class="score-hero">
+    <div style="display:flex;justify-content:center;">
+      <div class="score-circle">
+        <div class="score-num">8.8</div>
+        <div class="score-den">/ 10</div>
+        <div class="score-label">satisfacción general</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:14px;">Distribución de calificaciones</div>
+      <div class="dist-bars">
+        <div class="dist-row"><span class="dist-score">10</span><div class="dist-track"><div class="dist-fill" style="width:87%;background:#1D9E75;"></div></div><span class="dist-count">8</span></div>
+        <div class="dist-row"><span class="dist-score">9</span><div class="dist-track"><div class="dist-fill" style="width:78%;background:#3B8BD4;"></div></div><span class="dist-count">8</span></div>
+        <div class="dist-row"><span class="dist-score">8</span><div class="dist-track"><div class="dist-fill" style="width:43%;background:#7F77DD;"></div></div><span class="dist-count">4</span></div>
+        <div class="dist-row"><span class="dist-score">7</span><div class="dist-track"><div class="dist-fill" style="width:11%;background:#888780;"></div></div><span class="dist-count">1</span></div>
+        <div class="dist-row"><span class="dist-score">6</span><div class="dist-track"><div class="dist-fill" style="width:11%;background:#BA7517;"></div></div><span class="dist-count">1</span></div>
+        <div class="dist-row"><span class="dist-score">5</span><div class="dist-track"><div class="dist-fill" style="width:11%;background:#E24B4A;"></div></div><span class="dist-count">1</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:10px;">87% de los encuestados calificó a RH entre 8 y 10</div>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="cards-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="metric-card">
+      <div class="mc-label">Calificación promedio</div>
+      <div class="mc-val">8.8</div>
+      <div class="mc-sub">sobre 10 puntos</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Calificaciones 9–10</div>
+      <div class="mc-val">70%</div>
+      <div class="mc-sub">16 de 23 encuestados</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Problema #1 citado</div>
+      <div class="mc-val">Retención</div>
+      <div class="mc-sub">mencionado 14 veces</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Fortaleza reconocida</div>
+      <div class="mc-val">Actitud RH</div>
+      <div class="mc-sub">equipo comprometido</div>
+    </div>
+  </div>
+
+  <!-- Separator -->
+  <div class="section-label">Áreas críticas de mejora · frecuencia de menciones</div>
+
+  <!-- Priority Issues -->
+  <div class="priority-list" style="margin-bottom:24px;">
+    <div class="priority-item">
+      <div class="priority-rank rank-1">1</div>
+      <div class="pi-content">
+        <div class="pi-title">Retención de personal</div>
+        <div class="pi-desc">Alta rotación en sucursales, plantillas incompletas, fuga de talento</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:87%;background:#E24B4A;"></div></div>
+        <div class="pi-pct">14 menciones · 61%</div>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-rank rank-1">2</div>
+      <div class="pi-content">
+        <div class="pi-title">Reclutamiento y contratación</div>
+        <div class="pi-desc">Filtros débiles, tiempos lentos, perfiles que no duran, proceso "conoce" sin estructura</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:78%;background:#E24B4A;"></div></div>
+        <div class="pi-pct">13 menciones · 57%</div>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-rank rank-2">3</div>
+      <div class="pi-content">
+        <div class="pi-title">Desarrollo y formación de líderes</div>
+        <div class="pi-desc">Gerentes sin herramientas para liderar, falta de plan de capacitación formal</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:52%;background:#BA7517;"></div></div>
+        <div class="pi-pct">9 menciones · 39%</div>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-rank rank-2">4</div>
+      <div class="pi-content">
+        <div class="pi-title">Estructura interna de RH</div>
+        <div class="pi-desc">Roles y responsabilidades poco claros, asignación de tareas difusa</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:35%;background:#BA7517;"></div></div>
+        <div class="pi-pct">7 menciones · 30%</div>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-rank rank-3">5</div>
+      <div class="pi-content">
+        <div class="pi-title">Comunicación interna</div>
+        <div class="pi-desc">Inconsistencias entre miembros del equipo RH, información que no baja a sucursales</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:26%;background:#378ADD;"></div></div>
+        <div class="pi-pct">6 menciones · 26%</div>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-rank rank-4">6</div>
+      <div class="pi-content">
+        <div class="pi-title">Procesos legales y disciplinarios</div>
+        <div class="pi-desc">Falta de dominio de ley federal del trabajo, gestión de bajas sin documentación adecuada</div>
+      </div>
+      <div class="pi-bar-wrap">
+        <div class="pi-bar-track"><div class="pi-bar-fill" style="width:17%;background:#888780;"></div></div>
+        <div class="pi-pct">3 menciones · 13%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two column: Strengths + Verbatims -->
+  <div class="two-col">
+    <div class="card-panel">
+      <div class="card-panel-title">Lo que RH hace bien · mantener y fortalecer</div>
+      <div class="tag-cloud">
+        <span class="tag tag-green">Actitud y disposición</span>
+        <span class="tag tag-green">Respuesta rápida</span>
+        <span class="tag tag-green">Ceci y equipo comprometido</span>
+        <span class="tag tag-green">Empatía con colaboradores</span>
+        <span class="tag tag-green">Innovación en procesos</span>
+        <span class="tag tag-green">Políticas claras</span>
+        <span class="tag tag-green">Cultura y clima</span>
+        <span class="tag tag-green">Canal directo por persona</span>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="quote-list">
+          <div class="quote-item">"La disponibilidad y la actitud por parte de Ceci, Hayde — las dos son profesionales, comprometidas, responsables."</div>
+          <div class="quote-item">"He sido testigo de la gran evolución que ha tenido el departamento; trabajan con lo que tienen y siguen creciendo."</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-panel">
+      <div class="card-panel-title">Lo que piden que mejore · voz directa</div>
+      <div class="quote-list">
+        <div class="quote-item">"Plantillas completas, retroalimentación de bajas a gerentes y calendario de cursos programados."</div>
+        <div class="quote-item">"Se necesita un sistema de mejora continua pensado para todo AMG."</div>
+        <div class="quote-item">"Roles, tareas y responsabilidades concretas por integrante del equipo, todo por correo."</div>
+        <div class="quote-item">"Reforzar la forma en que se induce y se convence a los candidatos para que realmente se queden."</div>
+        <div class="quote-item">"Falta profesionalizarse en aspectos de ley federal del trabajo."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One thing to fix immediately -->
+  <div class="section-label">Una sola cosa a mejorar · respuesta directa pregunta 6</div>
+  <div style="margin-bottom:24px;">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <span class="tag tag-red">Retención de personal ×5</span>
+      <span class="tag tag-red">Velocidad de contratación ×4</span>
+      <span class="tag tag-red">Filtros de reclutamiento ×3</span>
+      <span class="tag tag-amber">Formación de líderes ×3</span>
+      <span class="tag tag-amber">Comunicación interna ×3</span>
+      <span class="tag tag-blue">Estructura y roles internos ×2</span>
+      <span class="tag tag-blue">Herramientas de trabajo ×1</span>
+      <span class="tag tag-gray">Seguimiento continuo ×1</span>
+      <span class="tag tag-gray">Disciplina ×1</span>
+    </div>
+  </div>
+
+  <!-- Segment: visibility issue -->
+  <div class="section-label">Hallazgo clave · visibilidad de RH en la organización</div>
+  <div class="card-panel" style="margin-bottom:24px;">
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px;">Un número significativo de encuestados declaró desconocer qué hace RH, lo que impide una evaluación justa y limita la percepción de valor del área.</div>
+    <div class="visibility-bar">
+      <div class="vis-row">
+        <span class="vis-label">Conocen bien a RH</span>
+        <div class="vis-track"><div class="vis-fill" style="width:52%;background:#1D9E75;"></div></div>
+        <span class="vis-pct">52%</span>
+      </div>
+      <div class="vis-row">
+        <span class="vis-label">Conocimiento parcial</span>
+        <div class="vis-track"><div class="vis-fill" style="width:30%;background:#BA7517;"></div></div>
+        <span class="vis-pct">30%</span>
+      </div>
+      <div class="vis-row">
+        <span class="vis-label">No conocen actividades</span>
+        <div class="vis-track"><div class="vis-fill" style="width:18%;background:#E24B4A;"></div></div>
+        <span class="vis-pct">18%</span>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:10px;">Frases textuales: "No tengo idea de sus actividades", "No tengo claro si algún proceso está teniendo poco impacto", "Desconozco"</div>
+  </div>
+
+  <!-- Action plan -->
+  <div class="section-label">Plan de acción recomendado · Q2 2026</div>
+  <div class="action-grid">
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-badge badge-urgent">Urgente</span>
+        <span class="action-title">Retención y reclutamiento</span>
+      </div>
+      <div class="action-items">
+        <div class="action-item"><div class="action-dot"></div>Rediseñar filtros de selección con criterios estandarizados por marca</div>
+        <div class="action-item"><div class="action-dot"></div>Estructurar y calendarizar el proceso "Conoce [Marca]" con días fijos</div>
+        <div class="action-item"><div class="action-dot"></div>Retomar encuestas de salida y crear historial de colaboradores</div>
+        <div class="action-item"><div class="action-dot"></div>Implementar métricas de tiempo-de-contratación y rotación por sucursal</div>
+      </div>
+    </div>
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-badge badge-urgent">Urgente</span>
+        <span class="action-title">Desarrollo de líderes</span>
+      </div>
+      <div class="action-items">
+        <div class="action-item"><div class="action-dot"></div>Programa formal de capacitación gerencial (entrevistas, liderazgo, delegación)</div>
+        <div class="action-item"><div class="action-dot"></div>Calendario trimestral de cursos publicado y visible para toda la organización</div>
+        <div class="action-item"><div class="action-dot"></div>Feedback estructurado de bajas a gerentes de sucursal</div>
+        <div class="action-item"><div class="action-dot"></div>Evaluación de madurez profesional del equipo de reclutamiento</div>
+      </div>
+    </div>
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-badge badge-high">Alta prioridad</span>
+        <span class="action-title">Estructura interna de RH</span>
+      </div>
+      <div class="action-items">
+        <div class="action-item"><div class="action-dot"></div>Definir y comunicar roles y responsabilidades claras por integrante del equipo</div>
+        <div class="action-item"><div class="action-dot"></div>Migrar toda comunicación formal a correo (off WhatsApp)</div>
+        <div class="action-item"><div class="action-dot"></div>Base de datos centralizada y actualizada de todos los colaboradores</div>
+      </div>
+    </div>
+    <div class="action-card">
+      <div class="action-header">
+        <span class="action-badge badge-high">Alta prioridad</span>
+        <span class="action-title">Visibilidad y comunicación</span>
+      </div>
+      <div class="action-items">
+        <div class="action-item"><div class="action-dot"></div>Newsletter mensual interno sobre lo que hace RH y sus resultados</div>
+        <div class="action-item"><div class="action-dot"></div>Presentar reorganización de actividades a toda la organización</div>
+        <div class="action-item"><div class="action-dot"></div>Protocolo unificado para referencias de CVs recibidos externamente</div>
+        <div class="action-item"><div class="action-dot"></div>Dotar al equipo de herramientas físicas básicas (escáner, equipos)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>AMG Hospitality Group · Encuesta RH Interna · Marzo 2026</span>
+    <span>n = 23 · Promedio: 8.8/10</span>
+  </div>
+
+</div>
